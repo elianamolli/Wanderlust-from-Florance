@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust from Florence — Europe Travel Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean:    #1B6CA8;
+    --sky:      #3A9BD5;
+    --sky-light:#6DB8E8;
+    --teal:     #0E8E76;
+    --sage:     #3D8C6A;
+    --mint:     #A8D8C8;
+    --orange:   #E8701A;
+    --amber:    #F4A040;
+    --peach:    #FBDCB8;
+    --cream:    #F0F7F4;
+    --deep:     #0D1E2C;
+    --mid:      #1E3A52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; animation: pageIn 0.4s ease both; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(240,247,244,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--ocean);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--ocean);
+    letter-spacing: -0.02em; cursor: pointer;
+  }
+  .nav-logo span { color: var(--orange); font-style: italic; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    color: var(--deep); letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s; cursor: pointer;
+    padding-bottom: 3px; border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--ocean); border-color: var(--sky-light); }
+  nav a.active { color: var(--ocean); border-color: var(--orange); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 3rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 2rem; height: 2px; background: var(--orange);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: #3a5a4a; max-width: 600px; line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--deep) 0%, var(--mid) 45%, var(--ocean) 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1543429776-2782fc8e4e13?w=1600&q=80') center/cover;
+    opacity: 0.15;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(58,155,213,0.15) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange); color: #fff;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem; width: fit-content;
+    animation: fadeUp 0.6s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; line-height: 0.95;
+    color: #fff; margin-bottom: 1rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em { color: var(--amber); font-style: italic; }
+  .hero-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem; color: var(--mint);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero p {
+    max-width: 520px; color: rgba(255,255,255,0.75);
+    font-size: 1.05rem; line-height: 1.7;
+    animation: fadeUp 0.7s 0.3s ease both;
+    margin-bottom: 2.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(232,112,26,0.4);
+    cursor: pointer; border: none; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,112,26,0.5); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.5); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer; background: transparent; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; animation: bounce 2s infinite;
+    z-index: 1;
+  }
+  .hero-scroll::after { content: '↓'; font-size: 1.2rem; color: var(--amber); }
+  .hero-floats {
+    position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    animation: fadeUp 0.8s 0.5s ease both; z-index: 1;
+  }
+  .float-card {
+    width: 180px; height: 130px;
+    border-radius: 16px; overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transform: rotate(-2deg);
+  }
+  .float-card:nth-child(2) { transform: rotate(2deg) translateY(12px); }
+  .float-card:nth-child(3) { transform: rotate(1deg) translateY(-8px); }
+  .float-card:nth-child(4) { transform: rotate(-3deg) translateY(4px); }
+  .float-card img { width: 100%; height: 100%; object-fit: cover; }
+  @media(max-width: 900px) { .hero-floats { display: none; } }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: var(--cream); }
+  .dest-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .dest-card {
+    border-radius: 20px; overflow: hidden;
+    position: relative; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .dest-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+  .dest-card.large { grid-column: span 2; }
+  .dest-card img {
+    width: 100%; height: 280px; object-fit: cover;
+    transition: transform 0.5s; display: block;
+  }
+  .dest-card.large img { height: 340px; }
+  .dest-card:hover img { transform: scale(1.05); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,30,44,0.88) 0%, transparent 55%);
+  }
+  .dest-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; }
+  .dest-country {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 0.4rem;
+  }
+  .dest-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: #fff; font-weight: 700; line-height: 1; margin-bottom: 0.5rem;
+  }
+  .dest-card.large .dest-city { font-size: 2.2rem; }
+  .dest-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .dest-tag {
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+    color: #fff; font-size: 0.7rem; padding: 0.25rem 0.7rem;
+    border-radius: 100px; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .dest-distance {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--ocean); color: #fff;
+    font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+  }
+  .see-all {
+    color: var(--ocean); font-weight: 700;
+    text-decoration: none; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.2s; cursor: pointer;
+  }
+  .see-all:hover { gap: 0.9rem; color: var(--orange); }
+
+  /* ── TRANSPORT ── */
+  #transport { background: var(--deep); color: #fff; }
+  #transport h2 { color: #fff; }
+  #transport .section-label { color: var(--amber); }
+  #transport .section-label::before { background: var(--amber); }
+  .transport-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .transport-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2rem;
+    transition: background 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .transport-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px; border-radius: 50%;
+    opacity: 0.08; transition: opacity 0.3s;
+  }
+  .transport-card.train::before { background: var(--sky); }
+  .transport-card.bus::before   { background: var(--teal); }
+  .transport-card.flight::before{ background: var(--orange); }
+  .transport-card.car::before   { background: var(--sage); }
+  .transport-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .transport-card:hover::before { opacity: 0.18; }
+  .transport-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .transport-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: #fff; margin-bottom: 0.75rem;
+  }
+  .transport-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 1rem; }
+  .transport-pros { list-style: none; }
+  .transport-pros li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.5);
+    padding: 0.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .transport-pros li::before { content: '→'; color: var(--amber); font-size: 0.75rem; }
+  .transport-highlight {
+    margin-top: 4rem;
+    background: linear-gradient(135deg, var(--ocean), var(--teal));
+    border-radius: 24px; padding: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+  }
+  .transport-highlight h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: #fff; margin-bottom: 1rem;
+  }
+  .transport-highlight p { color: rgba(255,255,255,0.85); line-height: 1.7; }
+  .route-stops { display: flex; flex-direction: column; gap: 0.75rem; }
+  .route-stop {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.15); border-radius: 12px; padding: 0.85rem 1.25rem;
+  }
+  .stop-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; flex-shrink: 0; }
+  .stop-name { font-weight: 600; color: #fff; font-size: 0.95rem; }
+  .stop-time { margin-left: auto; font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+  /* ── ROUTES ── */
+  #routes { background: #e8f4f0; }
+  .routes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .route-card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .route-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+  .route-img { position: relative; height: 200px; overflow: hidden; }
+  .route-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .route-card:hover .route-img img { transform: scale(1.07); }
+  .route-duration {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--deep); color: #fff;
+    font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 100px;
+  }
+  .route-difficulty {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 100px;
+  }
+  .easy        { background: #c8eee4; color: #0e5c46; }
+  .moderate    { background: #fde8c8; color: #7a4010; }
+  .adventurous { background: #ffe0c0; color: #b04000; }
+  .route-body { padding: 1.5rem; }
+  .route-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .route-body p { font-size: 0.88rem; color: #3a5a4a; line-height: 1.6; margin-bottom: 1rem; }
+  .route-stops-mini { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .route-stop-pill {
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    background: var(--mint); color: var(--teal); border-radius: 100px;
+  }
+  .route-arrow { color: #aac; font-size: 0.7rem; }
+
+  /* ── PACKING ── */
+  #packing { background: var(--cream); }
+  .pack-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem;
+  }
+  .pack-categories { display: flex; flex-direction: column; gap: 1.5rem; }
+  .pack-category {
+    border-radius: 16px; overflow: hidden;
+    border: 2px solid transparent; transition: border-color 0.2s;
+  }
+  .pack-cat-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem; cursor: pointer;
+    font-weight: 700; font-size: 1rem; transition: background 0.2s;
+  }
+  .pack-cat-header .cat-icon { font-size: 1.4rem; }
+  .pack-cat-body { padding: 0 1.5rem 1.25rem; display: none; }
+  .pack-cat-body.open { display: block; }
+  .pack-items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .pack-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; padding: 0.3rem 0; }
+  .pack-item::before { content: '✓'; font-weight: 700; }
+
+  .pack-cat-header.docs    { background: #deeaf8; color: #1B4F8A; }
+  .pack-cat-body.docs-body { background: #eef4fc; }
+  .pack-category.docs      { border-color: #a8c8f0; }
+  .pack-item.docs::before  { color: #1B4F8A; }
+
+  .pack-cat-header.clothes    { background: #d8f0e8; color: #0e5c46; }
+  .pack-cat-body.clothes-body { background: #eaf7f0; }
+  .pack-category.clothes      { border-color: #8dd4b4; }
+  .pack-item.clothes::before  { color: #0e5c46; }
+
+  .pack-cat-header.tech    { background: #fde8cc; color: #8B4000; }
+  .pack-cat-body.tech-body { background: #fef3e4; }
+  .pack-category.tech      { border-color: #f4b870; }
+  .pack-item.tech::before  { color: #8B4000; }
+
+  .pack-cat-header.health    { background: #d4ecf8; color: #0a4a72; }
+  .pack-cat-body.health-body { background: #e8f5fc; }
+  .pack-category.health      { border-color: #7ebede; }
+  .pack-item.health::before  { color: #0a4a72; }
+
+  .pack-tip-box {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--teal) 100%);
+    border-radius: 24px; padding: 2.5rem; color: #fff;
+    position: sticky; top: 90px;
+  }
+  .pack-tip-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; margin-bottom: 1.5rem; line-height: 1.2;
+  }
+  .pack-tip-box h3 em { color: var(--amber); font-style: italic; }
+  .tip-item {
+    display: flex; gap: 1rem; margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .tip-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .tip-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+  }
+  .tip-text strong { display: block; margin-bottom: 0.25rem; }
+  .tip-text p { font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+  /* ── SEASONS ── */
+  #seasons { background: var(--deep); color: #fff; }
+  #seasons h2 { color: #fff; }
+  #seasons .section-label { color: var(--amber); }
+  #seasons .section-label::before { background: var(--amber); }
+  .seasons-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .season-card {
+    border-radius: 20px; padding: 2rem;
+    border: 2px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s;
+  }
+  .season-card:hover { transform: translateY(-4px); }
+  .season-card.spring { background: linear-gradient(135deg, #0a3d2a 0%, var(--teal) 100%); }
+  .season-card.summer { background: linear-gradient(135deg, #7a3a00 0%, var(--orange) 100%); }
+  .season-card.autumn { background: linear-gradient(135deg, #1a3a00 0%, var(--sage) 100%); }
+  .season-card.winter { background: linear-gradient(135deg, #0a1a3a 0%, var(--ocean) 100%); }
+  .season-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .season-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem; }
+  .season-months {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 1rem;
+  }
+  .season-card p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .season-highlights { list-style: none; margin-top: 1rem; }
+  .season-highlights li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.5);
+    padding: 0.3rem 0; display: flex; align-items: center; gap: 0.6rem;
+  }
+  .season-highlights li::before { content: '◆'; font-size: 0.4rem; color: var(--amber); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070f17; color: rgba(255,255,255,0.5);
+    padding: 3rem; text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--ocean); margin-bottom: 0.75rem;
+  }
+  footer p { font-size: 0.88rem; margin-bottom: 0.5rem; }
+
+  /* ── STATS STRIP ── */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 2rem;
+  }
+  .stat-block {
+    background: rgba(255,255,255,0.06); border-radius: 16px;
+    padding: 1.5rem; text-align: center;
+  }
+  .stat-num {
+    font-size: 2rem; font-weight: 900; color: var(--amber);
+    font-family: 'Playfair Display', serif;
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+
+  /* ── BONUS ROW ── */
+  .bonus-row {
+    margin-top: 1.5rem;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem;
+  }
+  .bonus-card {
+    background: #fff; border-radius: 14px; padding: 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    border-left: 3px solid var(--sky);
+  }
+  .bonus-card .flag { font-size: 1.6rem; }
+  .bonus-card .city-name { font-weight: 700; color: var(--deep); }
+  .bonus-card .city-sub  { font-size: 0.78rem; color: #5a8a7a; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .dest-grid, .transport-grid, .routes-grid, .seasons-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card.large { grid-column: span 1; }
+    .transport-highlight { grid-template-columns: 1fr; }
+    .pack-intro { grid-template-columns: 1fr; }
+    .bonus-row { grid-template-columns: 1fr 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .dest-grid, .transport-grid, .routes-grid, .seasons-grid { grid-template-columns: 1fr; }
+    section { padding: 3rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    .bonus-row { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Wanderlust <span>Florence</span></div>
+  <ul>
+    <li><a href="#" onclick="showPage('home'); return false;" data-page="home">Home</a></li>
+    <li><a href="#" onclick="showPage('destinations'); return false;" data-page="destinations">Destinations</a></li>
+    <li><a href="#" onclick="showPage('transport'); return false;" data-page="transport">Transport</a></li>
+    <li><a href="#" onclick="showPage('routes'); return false;" data-page="routes">Routes</a></li>
+    <li><a href="#" onclick="showPage('packing'); return false;" data-page="packing">Pack</a></li>
+    <li><a href="#" onclick="showPage('seasons'); return false;" data-page="seasons">Seasons</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">✈ Starting from Florence, Italy</div>
+    <h1>Europe<br>is Your<br><em>Playground</em></h1>
+    <div class="hero-sub">Your adventure starts at Santa Maria Novella</div>
+    <p>Florence sits at the heart of Europe — within hours you can be sipping wine in Paris, dancing in Barcelona, or watching the sunset over Santorini. Let's plan your next escape.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('destinations')">Explore Destinations</button>
+      <button class="btn-outline" onclick="showPage('routes')">View Routes</button>
+    </div>
+    <div class="hero-floats">
+      <div class="float-card"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400&q=80" alt="Paris"></div>
+      <div class="float-card"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="London"></div>
+      <div class="float-card"><img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=400&q=80" alt="Santorini"></div>
+      <div class="float-card"><img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=400&q=80" alt="Prague"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<!-- ══════════ DESTINATIONS PAGE ══════════ -->
+<div id="page-destinations" class="page">
+  <section id="destinations" style="padding-top: 7rem;">
+    <div class="dest-header">
+      <div>
+        <div class="section-label">Where to go</div>
+        <h2>Top Destinations<br>from Florence</h2>
+        <p class="section-desc">Reachable by train, plane, or bus — Europe's most incredible cities are closer than you think.</p>
+      </div>
+      <a class="see-all" onclick="showPage('routes')">See all routes →</a>
+    </div>
+
+    <div class="dest-grid">
+      <div class="dest-card large">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900&q=80" alt="Paris">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~7h by train</div>
+        <div class="dest-info">
+          <div class="dest-country">🇫🇷 France</div>
+          <div class="dest-city">Paris</div>
+          <div class="dest-tags">
+            <span class="dest-tag">Eiffel Tower</span>
+            <span class="dest-tag">Louvre</span>
+            <span class="dest-tag">Fine Dining</span>
+            <span class="dest-tag">Fashion</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=500&q=80" alt="Santorini">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~2h by flight</div>
+        <div class="dest-info">
+          <div class="dest-country">🇬🇷 Greece</div>
+          <div class="dest-city">Santorini</div>
+          <div class="dest-tags"><span class="dest-tag">Sunsets</span><span class="dest-tag">Beaches</span></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=500&q=80" alt="Barcelona">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~4h by flight</div>
+        <div class="dest-info">
+          <div class="dest-country">🇪🇸 Spain</div>
+          <div class="dest-city">Barcelona</div>
+          <div class="dest-tags"><span class="dest-tag">Gaudí</span><span class="dest-tag">Tapas</span></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=500&q=80" alt="Prague">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~3h by flight</div>
+        <div class="dest-info">
+          <div class="dest-country">🇨🇿 Czech Republic</div>
+          <div class="dest-city">Prague</div>
+          <div class="dest-tags"><span class="dest-tag">Old Town</span><span class="dest-tag">Castles</span></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&q=80" alt="London">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~2.5h by flight</div>
+        <div class="dest-info">
+          <div class="dest-country">🇬🇧 UK</div>
+          <div class="dest-city">London</div>
+          <div class="dest-tags"><span class="dest-tag">Museums</span><span class="dest-tag">Theatre</span></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&q=80" alt="Amsterdam">
+        <div class="dest-overlay"></div>
+        <div class="dest-distance">~2h by flight</div>
+        <div class="dest-info">
+          <div class="dest-country">🇳🇱 Netherlands</div>
+          <div class="dest-city">Amsterdam</div>
+          <div class="dest-tags"><span class="dest-tag">Canals</span><span class="dest-tag">Cycling</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bonus-row">
+      <div class="bonus-card"><span class="flag">🇩🇪</span><div><div class="city-name">Munich</div><div class="city-sub">~2h · Flight</div></div></div>
+      <div class="bonus-card"><span class="flag">🇵🇹</span><div><div class="city-name">Lisbon</div><div class="city-sub">~3h · Flight</div></div></div>
+      <div class="bonus-card"><span class="flag">🇭🇷</span><div><div class="city-name">Dubrovnik</div><div class="city-sub">~2h · Flight</div></div></div>
+      <div class="bonus-card"><span class="flag">🇦🇹</span><div><div class="city-name">Vienna</div><div class="city-sub">~3.5h · Train</div></div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<!-- ══════════ TRANSPORT PAGE ══════════ -->
+<div id="page-transport" class="page">
+  <section id="transport" style="padding-top: 7rem;">
+    <div class="section-label">Getting around</div>
+    <h2>Transportation<br>Options</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.6)">From Florence's Santa Maria Novella station to the world — choose how you travel.</p>
+
+    <div class="transport-grid">
+      <div class="transport-card train">
+        <span class="transport-icon">🚄</span>
+        <h3>High-Speed Rail</h3>
+        <p>Trenitalia and Italo connect Florence to Milan (2h), Rome (1.5h), and via TGV onward to France & Spain.</p>
+        <ul class="transport-pros">
+          <li>City-centre to city-centre</li>
+          <li>No baggage restrictions</li>
+          <li>Scenic countryside views</li>
+          <li>Book via Trainline or Trenitalia</li>
+        </ul>
+      </div>
+      <div class="transport-card flight">
+        <span class="transport-icon">✈️</span>
+        <h3>Flights</h3>
+        <p>Fly from Florence Peretola (FLR) or Pisa Airport (PSA, 1h away) to hundreds of European destinations.</p>
+        <ul class="transport-pros">
+          <li>Best for long distances</li>
+          <li>Ryanair & easyJet hub at PSA</li>
+          <li>Book 2–3 months ahead</li>
+          <li>Compare on Skyscanner</li>
+        </ul>
+      </div>
+      <div class="transport-card bus">
+        <span class="transport-icon">🚌</span>
+        <h3>FlixBus & Eurolines</h3>
+        <p>Europe's cheapest way to travel — buses connect Florence to major cities across Italy and beyond.</p>
+        <ul class="transport-pros">
+          <li>Very budget-friendly</li>
+          <li>Direct routes to 200+ cities</li>
+          <li>Free Wi-Fi & charging</li>
+          <li>Book on FlixBus app</li>
+        </ul>
+      </div>
+      <div class="transport-card car">
+        <span class="transport-icon">🚗</span>
+        <h3>Rental Car</h3>
+        <p>Perfect for exploring Tuscany, the Amalfi Coast, or driving through France and Switzerland at your own pace.</p>
+        <ul class="transport-pros">
+          <li>Maximum flexibility</li>
+          <li>Reach off-the-beaten-path spots</li>
+          <li>Book via Rentalcars.com</li>
+          <li>Check ZTL zones in cities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="transport-highlight">
+      <div>
+        <h3>The Grand Rail Tour — Florence to Paris</h3>
+        <p>The ultimate European rail adventure: board in Florence, discover Rome, leap to the Côte d'Azur, then roll into Paris. All on one Eurail pass. No check-ins, no security queues — just scenery and style.</p>
+        <br>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.7)">💡 A Eurail Global Pass gives you unlimited travel across 33 countries. Ideal for multi-city trips of 7+ days.</p>
+      </div>
+      <div class="route-stops">
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--amber)"></div>
+          <div class="stop-name">🏛 Florence (SMN)</div>
+          <div class="stop-time">Day 1 — 08:00</div>
+        </div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-name">🏛 Rome Termini</div>
+          <div class="stop-time">Day 1 — 09:30</div>
+        </div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-name">☀️ Nice, France</div>
+          <div class="stop-time">Day 2 — 14:00</div>
+        </div>
+        <div class="route-stop">
+          <div class="stop-dot"></div>
+          <div class="stop-name">🍷 Marseille</div>
+          <div class="stop-time">Day 3 — 11:00</div>
+        </div>
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--amber)"></div>
+          <div class="stop-name">🗼 Paris Gare de Lyon</div>
+          <div class="stop-time">Day 4 — 17:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<!-- ══════════ ROUTES PAGE ══════════ -->
+<div id="page-routes" class="page">
+  <section id="routes" style="padding-top: 7rem;">
+    <div class="section-label">Curated journeys</div>
+    <h2>Pre-Planned<br>Travel Routes</h2>
+    <p class="section-desc">Hand-crafted itineraries starting from Florence — from weekend escapes to grand multi-week adventures.</p>
+
+    <div class="routes-grid">
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80" alt="Paris weekend">
+          <div class="route-duration">3 Days</div>
+          <div class="route-difficulty easy">Easy</div>
+        </div>
+        <div class="route-body">
+          <h3>Romantic Paris Long Weekend</h3>
+          <p>Take the morning train to Paris, explore Montmartre, the Louvre, and Seine riverside cafés. Perfect first-timer route.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Florence</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Milan</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Paris</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80" alt="Mediterranean">
+          <div class="route-duration">10 Days</div>
+          <div class="route-difficulty moderate">Moderate</div>
+        </div>
+        <div class="route-body">
+          <h3>Mediterranean Sun Trail</h3>
+          <p>Fly to Barcelona, bus the Costa Brava, ferry to Majorca, then fly to Palermo for a finish in Sicily.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Florence</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Barcelona</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Majorca</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Sicily</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=600&q=80" alt="Eastern Europe">
+          <div class="route-duration">14 Days</div>
+          <div class="route-difficulty adventurous">Adventurous</div>
+        </div>
+        <div class="route-body">
+          <h3>Eastern Europe Explorer</h3>
+          <p>Fly to Vienna, take the scenic train to Budapest, then Prague, ending in Kraków — a cultural deep-dive.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Florence</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Vienna</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Budapest</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Prague</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600&q=80" alt="Greek Islands">
+          <div class="route-duration">7 Days</div>
+          <div class="route-difficulty easy">Easy</div>
+        </div>
+        <div class="route-body">
+          <h3>Greek Island Hopping</h3>
+          <p>Fly to Athens, catch ferries to Mykonos and Santorini. Pure blue skies, whitewashed walls, and fresh seafood.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Florence</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Athens</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Mykonos</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Santorini</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=600&q=80" alt="Northern Europe">
+          <div class="route-duration">12 Days</div>
+          <div class="route-difficulty moderate">Moderate</div>
+        </div>
+        <div class="route-body">
+          <h3>Northern Capitals Loop</h3>
+          <p>Fly to Amsterdam, Eurostar to London, budget flight to Edinburgh, then ferry to Dublin for the full Atlantic experience.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Amsterdam</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">London</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Edinburgh</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Dublin</span>
+          </div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps">
+          <div class="route-duration">5 Days</div>
+          <div class="route-difficulty moderate">Moderate</div>
+        </div>
+        <div class="route-body">
+          <h3>Swiss Alps & Rhine Valley</h3>
+          <p>Direct train to Geneva, Glacier Express to Zermatt, then Basel's art scene. Short but absolutely stunning.</p>
+          <div class="route-stops-mini">
+            <span class="route-stop-pill">Florence</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Geneva</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Zermatt</span><span class="route-arrow">›</span>
+            <span class="route-stop-pill">Basel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<!-- ══════════ PACKING PAGE ══════════ -->
+<div id="page-packing" class="page">
+  <section id="packing" style="padding-top: 7rem;">
+    <div class="section-label">Before you go</div>
+    <h2>Essential<br>Packing Guide</h2>
+    <p class="section-desc">Don't get caught out. Here's everything you need for a seamless European adventure from Florence.</p>
+
+    <div class="pack-intro">
+      <div class="pack-categories">
+
+        <div class="pack-category docs" onclick="toggleCat(this)">
+          <div class="pack-cat-header docs">
+            <span class="cat-icon">📄</span>
+            <span>Documents & Money</span>
+            <span style="margin-left:auto">▾</span>
+          </div>
+          <div class="pack-cat-body docs-body open">
+            <div class="pack-items-grid">
+              <div class="pack-item docs">Passport (valid 6+ months)</div>
+              <div class="pack-item docs">EU ID card (for Schengen)</div>
+              <div class="pack-item docs">Travel insurance docs</div>
+              <div class="pack-item docs">Digital + paper copies</div>
+              <div class="pack-item docs">Debit/credit cards</div>
+              <div class="pack-item docs">€100-200 cash backup</div>
+              <div class="pack-item docs">Hotel confirmations</div>
+              <div class="pack-item docs">Train/flight e-tickets</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-category clothes" onclick="toggleCat(this)">
+          <div class="pack-cat-header clothes">
+            <span class="cat-icon">👕</span>
+            <span>Clothing & Shoes</span>
+            <span style="margin-left:auto">▾</span>
+          </div>
+          <div class="pack-cat-body clothes-body">
+            <div class="pack-items-grid">
+              <div class="pack-item clothes">Comfortable walking shoes</div>
+              <div class="pack-item clothes">One pair smart shoes</div>
+              <div class="pack-item clothes">Lightweight rain jacket</div>
+              <div class="pack-item clothes">Layers for evenings</div>
+              <div class="pack-item clothes">Scarf (churches/mosques)</div>
+              <div class="pack-item clothes">Swimwear (beach routes)</div>
+              <div class="pack-item clothes">Neutral-tone outfits</div>
+              <div class="pack-item clothes">Comfortable socks (5+)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-category tech" onclick="toggleCat(this)">
+          <div class="pack-cat-header tech">
+            <span class="cat-icon">🔌</span>
+            <span>Tech & Gadgets</span>
+            <span style="margin-left:auto">▾</span>
+          </div>
+          <div class="pack-cat-body tech-body">
+            <div class="pack-items-grid">
+              <div class="pack-item tech">Universal EU adapter</div>
+              <div class="pack-item tech">Portable power bank</div>
+              <div class="pack-item tech">Noise-cancelling earbuds</div>
+              <div class="pack-item tech">Download offline maps</div>
+              <div class="pack-item tech">Camera or phone mount</div>
+              <div class="pack-item tech">eSIM or local SIM</div>
+              <div class="pack-item tech">Kindle/e-reader</div>
+              <div class="pack-item tech">Multi-port USB charger</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-category health" onclick="toggleCat(this)">
+          <div class="pack-cat-header health">
+            <span class="cat-icon">💊</span>
+            <span>Health & Comfort</span>
+            <span style="margin-left:auto">▾</span>
+          </div>
+          <div class="pack-cat-body health-body">
+            <div class="pack-items-grid">
+              <div class="pack-item health">EHIC / travel health card</div>
+              <div class="pack-item health">Prescribed medications</div>
+              <div class="pack-item health">Paracetamol & ibuprofen</div>
+              <div class="pack-item health">Blister plasters</div>
+              <div class="pack-item health">SPF 50 sunscreen</div>
+              <div class="pack-item health">Hand sanitiser</div>
+              <div class="pack-item health">Reusable water bottle</div>
+              <div class="pack-item health">Eye mask & ear plugs</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pack-tip-box">
+        <h3>Pro Packing <em>Tips</em></h3>
+        <div class="tip-item">
+          <div class="tip-num">1</div>
+          <div class="tip-text">
+            <strong>Pack the 1-2-3 Rule</strong>
+            <p>1 pair of shoes, 2 bottoms, 3 tops. Mix & match creates 9 outfits. Perfect for carry-on-only travel.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">2</div>
+          <div class="tip-text">
+            <strong>Go Carry-On Only</strong>
+            <p>Budget airlines charge €25–50 per checked bag. A 20L backpack saves you money and time at every airport.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">3</div>
+          <div class="tip-text">
+            <strong>Digital Copies Everywhere</strong>
+            <p>Store passport scans in Google Drive, email yourself your itinerary, and download the app for each airline.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">4</div>
+          <div class="tip-text">
+            <strong>Avoid ZTL Zones if Driving</strong>
+            <p>Florence's historic centre is a Limited Traffic Zone. Fines are €80–300. Always park outside and walk in.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">5</div>
+          <div class="tip-text">
+            <strong>Get a Wise or Revolut Card</strong>
+            <p>Avoid FX fees across Europe. Wise and Revolut give you near-perfect exchange rates with zero hidden charges.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<!-- ══════════ SEASONS PAGE ══════════ -->
+<div id="page-seasons" class="page">
+  <section id="seasons" style="padding-top: 7rem;">
+    <div class="section-label">When to travel</div>
+    <h2>Best Time<br>to Go</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.6)">Europe changes dramatically with the seasons — here's what to expect and where to head each time of year.</p>
+
+    <div class="seasons-grid">
+      <div class="season-card spring">
+        <span class="season-icon">🌸</span>
+        <h3>Spring</h3>
+        <div class="season-months">March — May</div>
+        <p>Mild temperatures, blooming landscapes, and fewer tourists. Perfect for city breaks and hiking.</p>
+        <ul class="season-highlights">
+          <li>Tulip season in Amsterdam</li>
+          <li>Cherry blossoms in Paris</li>
+          <li>Warm evenings in Barcelona</li>
+          <li>Easter in Rome & Florence</li>
+        </ul>
+      </div>
+      <div class="season-card summer">
+        <span class="season-icon">☀️</span>
+        <h3>Summer</h3>
+        <div class="season-months">June — August</div>
+        <p>Peak season — beaches, festivals, and long golden days. Book everything in advance.</p>
+        <ul class="season-highlights">
+          <li>Greek Islands at their best</li>
+          <li>Croatia's Adriatic coast</li>
+          <li>Edinburgh Festival (August)</li>
+          <li>French Riviera beach days</li>
+        </ul>
+      </div>
+      <div class="season-card autumn">
+        <span class="season-icon">🍂</span>
+        <h3>Autumn</h3>
+        <div class="season-months">September — November</div>
+        <p>The local's favourite season — harvest festivals, golden foliage, and bargain prices.</p>
+        <ul class="season-highlights">
+          <li>Oktoberfest in Munich</li>
+          <li>Wine harvest in Bordeaux</li>
+          <li>Prague's crisp golden days</li>
+          <li>Off-peak Santorini sunsets</li>
+        </ul>
+      </div>
+      <div class="season-card winter">
+        <span class="season-icon">❄️</span>
+        <h3>Winter</h3>
+        <div class="season-months">December — February</div>
+        <p>Christmas markets, ski resorts, and cosy cities with far fewer crowds and lower costs.</p>
+        <ul class="season-highlights">
+          <li>Strasbourg Christmas market</li>
+          <li>Skiing in the Swiss Alps</li>
+          <li>Vienna's imperial museums</li>
+          <li>Northern Lights in Norway</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-block"><div class="stat-num">50+</div><div class="stat-label">Countries reachable</div></div>
+      <div class="stat-block"><div class="stat-num">2h</div><div class="stat-label">Avg. flight from PSA</div></div>
+      <div class="stat-block"><div class="stat-num">€29</div><div class="stat-label">Cheapest Ryanair fare</div></div>
+      <div class="stat-block"><div class="stat-num">33</div><div class="stat-label">Countries on Eurail</div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Wanderlust Florence</div>
+    <p>Your European adventure starts at Santa Maria Novella Station 🚂</p>
+    <p style="margin-top:0.25rem;font-size:0.78rem;opacity:0.5">A travel guide for explorers based in Florence, Italy · Made with ❤️ and too much espresso</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    // hide all
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // show target
+    const target = document.getElementById('page-' + id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // update nav active state
+    document.querySelectorAll('nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    // re-run fade-in observer on new page
+    initObserver();
+  }
+
+  function toggleCat(card) {
+    const body = card.querySelector('.pack-cat-body');
+    const arrow = card.querySelector('.pack-cat-header span:last-child');
+    if (body.classList.contains('open')) {
+      body.classList.remove('open');
+      arrow.textContent = '▾';
+    } else {
+      body.classList.add('open');
+      arrow.textContent = '▴';
+    }
+  }
+
+  function initObserver() {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.page.active .dest-card, .page.active .transport-card, .page.active .route-card, .page.active .season-card').forEach(el => {
+      if (el.style.opacity !== '1') {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s';
+        observer.observe(el);
+      }
+    });
+  }
+
+  // Check URL hash on load to deep-link to a section
+  window.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash.replace('#', '');
+    const pages = ['destinations','transport','routes','packing','seasons'];
+    if (pages.includes(hash)) {
+      showPage(hash);
+    } else {
+      showPage('home'); // force homepage
+    }
+  });
+</script>
+</body>
+</html>
